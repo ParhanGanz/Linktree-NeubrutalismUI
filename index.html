@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linktree - Profil Saya</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div id="loader-screen" class="loader-overlay">
+        <div class="loader-box">
+            <div class="loader-title">Wait a second</div>
+            <div class="loader-bar">
+                <div id="loader-progress" class="loader-progress"></div>
+            </div>
+            <div class="loader-status">LOADING... [<span id="loader-percent">0%</span>]</div>
+        </div>
+    </div>
+
+    <div id="welcome-modal" class="modal-overlay">
+        <div id="welcome-modal" class="modal-overlay">
+            <div class="modal-content">
+                <h2>Halo stranger...</h2>
+                <p>How's your day going?</p>
+                <div class="welcome-action-list">
+                    <button id="btn-great" class="modal-btn welcome-option-btn">Doing Great 😄</button>
+                    <button id="btn-bad" class="modal-btn welcome-option-btn">Not Bad 🙂</button>
+                    <button id="btn-good" class="modal-btn welcome-option-btn">Not Good 🙁</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button id="music-btn" class="music-control">
+        <i id="music-icon" class="fas fa-pause rotate"></i>
+    </button>
+    <audio id="bg-music" src="assets/audio/audio.mp3" loop></audio>
+
+    <div class="container">
+        <header class="profile">
+            <div class="profile-img-container">
+                <img src="assets/img/hanz.jpg" alt="Foto Profil" class="profile-img">
+            </div>
+            <h1 class="profile-name">Muhammad Parhan Padilah</h1>
+            <div class="profile-bio-fade">
+                <span class="bio-text">Content Creator</span>
+                <span class="bio-text">Web Development</span>
+                <span class="bio-text">Futsal Player</span>
+                <span class="bio-text">Editor</span>
+            </div>
+        </header>
+
+        <main class="links-container">
+            <a href="#" class="link-card btn-trigger" data-title="Instagram" data-img="assets/img/ig.jpg"
+                data-url="https://instagram.com/hanz_pdlh">
+                <i class="fab fa-instagram icon"></i>
+                <span>Instagram</span>
+            </a>
+            <a href="#" class="link-card btn-trigger" data-title="TikTok" data-img="assets/img/tt.jpg"
+                data-url="https://tiktok.com/@parndip">
+                <i class="fab fa-tiktok icon"></i>
+                <span>TikTok</span>
+            </a>
+            <a href="#" class="link-card btn-trigger" data-title="YouTube Channel" data-img="assets/img/yt.jpg"
+                data-url="https://youtube.com/@FokusDaily">
+                <i class="fab fa-youtube icon"></i>
+                <span>YouTube Channel</span>
+            </a>
+            <a href="#" class="link-card btn-trigger" data-title="GitHub" data-img="assets/img/gt.jpg"
+                data-url="https://github.com/ParhanGanz">
+                <i class="fab fa-github icon"></i>
+                <span>GitHub</span>
+            </a>
+            <a href="#" class="link-card btn-trigger" data-title="Hubungi Saya" data-img="assets/img/m.jpg"
+                data-url="mailto:muhammadparhanpadilah@gmail.com">
+                <i class="fas fa-envelope icon"></i>
+                <span>Hubungi Saya (Email)</span>
+            </a>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Parhan. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <div id="sosmed-modal" class="modal-overlay modal-hidden">
+        <div class="modal-content sosmed-modal-content">
+            <h2 id="modal-title">Nama Sosmed</h2>
+            <div class="modal-img-container">
+                <img id="modal-img" src="" alt="Pratinjau Sosmed">
+            </div>
+            <div class="modal-action-btns">
+                <button id="close-sosmed-btn" class="modal-btn btn-secondary">Tutup</button>
+                <a id="visit-btn" href="#" target="_blank" class="modal-btn btn-primary">Kunjungi</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>

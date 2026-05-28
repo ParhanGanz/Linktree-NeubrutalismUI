@@ -1,0 +1,545 @@
+/* Reset & Font */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap');
+
+:root {
+    /* Palet Warna Utama Khas Neubrutalism */
+    --card-bg :white;
+    --text-color: #000000;
+    --border-color: #000000;
+
+    /* Warna Aksen */
+    --accent-indigo: #00a2ff;
+    --accent-orange: #ff6b6b;
+    --accent-cyan: #4ea8de;
+    --accent-green: #2ed573;
+    --accent-red: #ff4757;
+    --accent-white: #ffffff;
+
+    /* Aturan Utama Gaya Neubrutalism (Tebal & Kaku) */
+    --thick-border: 4px solid #ffffff;
+    --thin-border: 2px solid #000000;
+    --neo-shadow: 5px 5px 0px 0px #00a2ff;
+    --neo-shadow-large: 8px 8px 0px 0px #000000;
+    --neo-shadow-btn: 4px 4px 0px 0px #000000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Menggunakan font yang lebih geometris dan tebal agar gaya brutalism lebih keluar */
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    /* Ganti '../img/background-kamu.jpg' dengan path lokasi gambar kamu */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
+        url('../img/c.jpg');
+
+    /* Pengaturan agar background responsif penuh */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    /* Membuat background terkunci saat di-scroll (smooth) */
+
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+}
+
+/* --- LOADING SCREEN NEO-BRUTALISM --- */
+.loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    background: #0f172a; /* Warna background solid agar menutup kontras belakang */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000; /* Kasta tertinggi, harus di depan welcome-modal */
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+.loader-box {
+    background: #111827;
+    border: 3px solid var(--accent-indigo);
+    border-radius: 5px;
+    padding: 30px;
+    width: 85%;
+    max-width: 400px;
+    box-shadow: var(--neo-shadow);
+    text-align: left;
+}
+
+.loader-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color:var(--accent-indigo);
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.loader-bar {
+    width: 100%;
+    height: 24px;
+    border: 2px solid #ffffff;
+    background: #1f2937;
+    padding: 2px;
+    margin-bottom: 12px;
+}
+
+.loader-progress {
+    height: 100%;
+    width: 0%; /* Dimulai dari 0% dan dikontrol lewat JS */
+    background:var(--accent-indigo);
+    transition: width 0.1s linear;
+}
+
+.loader-status {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #94a3b8;
+    font-family: monospace; /* Pake font coding agar dapet vibes hacker-nya */
+}
+
+/* Class bantuan untuk menghilangkan loader */
+.loader-fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* --- POP-UP WELCOME MODAL --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.modal-content {
+    background: #ffffff;
+    border: var(--thick-border);
+    padding: 35px 25px;
+    border-radius: 10px; /* Kotak mutlak khas brutalism */
+    text-align: center;
+    max-width: 400px;
+    width: 90%; /* Dibuat sedikit lebih luas agar tombol panjang muat di HP */
+    box-shadow: var(--neo-shadow);
+}
+
+.modal-content h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    color: var(--text-color);
+}
+
+.modal-content p {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #4b5563;
+    margin-bottom: 25px;
+}
+
+/* Class bantuan untuk menutup modal via JS */
+.modal-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.95);
+}
+
+/* --- CONTAINER KHUSUS DAFTAR TOMBOL PILIHAN --- */
+.welcome-action-list {
+    display: flex;
+    flex-direction: column; /* Membuat susunan tombol berjejer ke bawah */
+    gap: 12px;             /* Jarak antar tombol */
+    width: 100%;
+}
+
+/* Pengaturan Tombol Khusus Pilihan Welcome */
+.welcome-option-btn {
+    width: 100%;           /* Lebar tombol penuh mengikuti kotak modal */
+    padding: 14px 20px;    /* Sedikit lebih tebal agar teks dan emoji lega */
+    font-size: 1rem;
+    font-weight: 800;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    
+    /* Pewarnaan & Border Gaya Neubrutalism */
+    background: var(--accent-indigo);   /* Latar putih agar variasi hover-nya kontras */
+    color: #ffffff;
+    border: var(--thin-border);
+    border-radius: 5px;
+    box-shadow: var(--neo-shadow-btn);
+    transform: translate(-2px, -2px); /* Efek melayang di awal */
+    transition: all 0.1s ease-in-out;
+}
+
+/* Variasi efek warna cerah yang menabrak saat tiap tombol disentuh mouse (Hover) */
+.welcome-option-btn:nth-child(1):hover { background-color: var(--accent-green); color: #000; }
+.welcome-option-btn:nth-child(2):hover { background-color: var(--accent-cyan); color: #000; }
+.welcome-option-btn:nth-child(3):hover { background-color: var(--accent-orange); color: #000; }
+
+/* Saat tombol di-hover atau di-klik (Amblas sepenuhnya rata lantai) */
+.welcome-option-btn:hover,
+.welcome-option-btn:active {
+    transform: translate(0px, 0px);
+    box-shadow: 0px 0px 0px 0px #000000;
+}
+
+/* Tombol Musik (Pojok Kanan Atas) bergaya Pop-Out */
+.music-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--card-bg);
+    border: var(--thin-border);
+    border-radius: 5px;
+    color: var(--text-color);
+    width: 50px;
+    height: 50px;
+    border-radius: 5px;
+    /* Diubah jadi kotak patah */
+    cursor: pointer;
+    display: none;
+    /* Dikontrol lewat JS kamu */
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    z-index: 100;
+    box-shadow: var(--neo-shadow);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.music-control.show-btn {
+    display: flex;
+}
+
+.music-control:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px #000000;
+}
+
+/* Efek berputar halus saat musik sedang menyala */
+.rotate {
+    animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Container Utama */
+.container {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    min-height: 90vh;
+    justify-content: space-between;
+}
+
+/* Gaya Profil */
+.profile {
+    margin-top: 20px;
+    margin-bottom: 5px;
+}
+
+.profile-img {
+    width: 110px;
+    height: 110px;
+    border-radius: 5px;
+    /* Mengikuti arsitektur brutalism kotak baku */
+    object-fit: cover;
+    box-shadow: var(--neo-shadow);
+    margin-bottom: 16px;
+}
+
+.profile-name {
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    background: var(--card-bg);
+    padding: 6px 12px;
+    display: inline-block;
+    border: var(--thin-border);
+    border-radius: 5px;
+    box-shadow: var(--neo-shadow);
+    margin-bottom: 5px;
+}
+
+/* --- LOGIKA BIO TETAP SAMA, TAMPILAN DIUBAH MENJADI NEUBRUTALISM --- */
+.profile-bio-fade {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 35px;
+    /* Ditambah sedikit ruang agar komponen kotak tidak terpotong */
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
+.bio-text {
+    position: absolute;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    font-weight: 800;
+    background: #ffffff;
+    padding: 4px 12px;
+    border: var(--thin-border);
+    border-radius: 5px;
+    /* Bayangan solid tipis untuk teks kecil */
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: var(--neo-shadow);
+    opacity: 0;
+    animation: fadeEffect 16s infinite;
+    /* Logika sirkulasi 16s bawaan kamu tetap aman */
+}
+
+/* Mengatur jeda waktu tampil untuk masing-masing kata (Bawaan Asli) */
+.bio-text:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.bio-text:nth-child(2) {
+    animation-delay: 4s;
+}
+
+.bio-text:nth-child(3) {
+    animation-delay: 8s;
+}
+
+.bio-text:nth-child(4) {
+    animation-delay: 12s;
+}
+
+@keyframes fadeEffect {
+    0% {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    4%,
+    21% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    25%,
+    100% {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+}
+
+/* Tautan/Tombol */
+.links-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    padding: 10px;
+}
+
+.link-card {
+    background: var(--card-bg);
+    border: var(--thin-border);
+    padding: 16px 24px;
+    border-radius: 5px;
+    /* Sudut kotak mutlak */
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 800;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: var(--neo-shadow);
+    transform: translate(-3px, -3px);
+    transition: all 0.1s ease-in-out;
+}
+
+.link-card .icon {
+    position: absolute;
+    left: 24px;
+    font-size: 1.3rem;
+}
+
+/* Efek Hover Khas: Amblas pas sejajar rata ke arah bayangan asli */
+.link-card:hover {
+    transform: translate(0px, 0px);
+    box-shadow: 0px 0px 0px 0px #000000;
+}
+
+/* Skema warna tabrakan yang estetik saat tiap media sosial di-hover */
+.link-card:nth-child(1):hover {
+    background-color: var(--accent-cyan);
+}
+
+.link-card:nth-child(2):hover {
+    background-color: var(--accent-cyan);
+}
+
+.link-card:nth-child(3):hover {
+    background-color: var(--accent-cyan);
+    color: #fff;
+}
+
+.link-card:nth-child(4):hover {
+    background-color:var(--accent-cyan);
+    color: #fff;
+}
+
+.link-card:nth-child(5):hover {
+    background-color: var(--accent-cyan);
+}
+
+/* Responsif Mobile Kecil */
+@media (max-width: 360px) {
+    .profile-img {
+        width: 90px;
+        height: 90px;
+    }
+
+    .link-card {
+        padding: 14px 20px;
+        font-size: 1rem;
+    }
+
+    .link-card .icon {
+        left: 16px;
+    }
+}
+
+/* --- GAYA MODAL SOSMED DINAMIS (FULL NEUBRUTALISM) --- */
+.sosmed-modal-content {
+    border: var(--thin-border) !important;
+    border-radius: 0px !important;
+    background: #ffffff !important;
+    box-shadow: var(--neo-shadow) !important;
+    max-width: 420px;
+    width: 90%;
+    padding: 25px !important;
+}
+
+#modal-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--text-color);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 15px;
+    text-align: center;
+    border-bottom: 3px solid #000000;
+    padding-bottom: 10px;
+}
+
+.modal-img-container {
+    width: 100%;
+    max-height: 230px;
+    overflow: hidden;
+    border: var(--thin-border);
+    border-radius: 5px;
+    margin-bottom: 20px;
+    background: #f3f4f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: var(--neo-shadow-btn);
+}
+
+#modal-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.modal-action-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.modal-action-btns .modal-btn {
+    padding: 10px 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    border-radius: 0px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.1s ease;
+}
+
+/* Tombol Kunjungi */
+.btn-primary {
+    background: var(--accent-cyan);
+    color: #000000;
+    border: var(--thin-border);
+    border-radius: 5px;
+    box-shadow: var(--neo-shadow-btn);
+}
+
+.btn-primary:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px #000000;
+    background: var(--accent-indigo);
+}
+
+/* Tombol Close */
+.btn-secondary {
+    background: #f3f4f6;
+    color: #ff0000;
+    border: var(--thin-border);
+    box-shadow: var(--neo-shadow-btn);
+}
+
+.btn-secondary:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px #000000;
+    background: var(--accent-red);
+    color: #ffffff;
+}
+
+/* Footer */
+.footer {
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.footer p {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-white);
+}
